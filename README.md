@@ -31,6 +31,7 @@ Supabase接続時は公開データを閲覧でき、`curator` ロールのロ�
 
 ```bash
 python3 -m http.server 3000
+# Windows環境で `python3` が見つからない場合は `python -m http.server 3000` を使ってください。
 ```
 
 ブラウザで開きます。
