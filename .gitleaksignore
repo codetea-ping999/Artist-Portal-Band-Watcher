@@ -1,0 +1,2 @@
+# False positive: Supabase publishable (anon) key, public by design
+5bd0b4e12f8d7bb94e7706464c0bc230435c8140:config.js:generic-api-key:3
