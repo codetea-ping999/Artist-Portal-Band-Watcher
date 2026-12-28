@@ -1,8 +1,34 @@
 # Artist Portal Band Watcher
 
-好きなアーティストの公式サイト、SNS、ブログ、YouTube、ライブ予定を1画面で追える個人用ポータルです。
+Follow an artist’s updates and export dated shows to your calendar.<br>
+アーティストの更新を時系列で読み、公演日をカレンダーに取り込めます。
 
-現在のアプリは **Supabase project `Artist-Portal`** に接続済みで、9mm Parabellum Bulletを初期アーティストとして登録しています。
+![Fictional artist Luma Quay — feed, timeline and event ticket](artist-flow.svg)
+
+*Original illustration with fictional data / 架空のアーティストと公演を使った説明図です。*
+
+## Quick start / 最短起動
+
+From the repository root, run Python 3 and open [localhost:3000](http://localhost:3000). No build is required.<br>
+リポジトリ直下で次を実行し、上のリンクを開きます。Windows では必要に応じて `python` を使います。
+
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1
+```
+
+**Check the connection before opening.** A local server can still load remote Supabase data. Without Supabase configuration the demo uses browser localStorage.<br>
+**起動前に接続先を確認してください。** ローカル起動でも設定済みの Supabase に接続します。未設定時はブラウザの localStorage を使います。
+
+## From feed to calendar / 更新から公演日まで
+
+1. **情報源 · Sources** — The collector reads configured RSS and Atom feeds. X and Instagram are links only.
+2. **更新タイムライン · Timeline** — Browse news, blog entries and videos. Collection runs separately from the static server.
+3. **ライブ予定 · Shows** — Check event listings, then select **ライブ予定をICS出力**. Undated entries stay out of the calendar file.
+
+フィードの収集は別処理です。更新タイムラインで告知を読み、ライブ予定で日程を確認します。日付未定の公演は ICS 出力に含まれません。
+
+Connected catalog edits require a curator. Live collection, sign-in and notification delivery were not tested for this guide.<br>
+接続時のカタログ編集には curator 権限が必要です。今回の文書確認では実収集・ログイン・通知配信は未検証です。
 
 ## できること
 
@@ -24,21 +50,6 @@
 X / Instagramは利用規約やAPI制約があるため、MVPでは自動スクレイピングせず公式リンクとして扱います。
 
 Supabase接続時は公開データを閲覧でき、`curator` ロールのログインユーザーだけが管理UIからアーティスト、情報源、イベントを変更できます。個人アーカイブ、通知ルール、配信履歴は本人だけに表示されます。Supabase未設定時のDemo / localStorage modeでは、UIからローカルデータを編集できます。
-
-## すぐ起動する
-
-このMVPはビルド不要です。
-
-```bash
-python3 -m http.server 3000
-# Windows環境で `python3` が見つからない場合は `python -m http.server 3000` を使ってください。
-```
-
-ブラウザで開きます。
-
-```txt
-http://localhost:3000
-```
 
 `config.js` にはブラウザ公開用のSupabase Project URLとPublishable Keyのみを置いています。`service_role` / secret keyは絶対にフロントエンドへ置かないでください。
 
